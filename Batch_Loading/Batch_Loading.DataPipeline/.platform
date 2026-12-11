@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Batch_Loading"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5f0038e8-98de-8c49-405f-54e3b1c63401"
+  }
+}

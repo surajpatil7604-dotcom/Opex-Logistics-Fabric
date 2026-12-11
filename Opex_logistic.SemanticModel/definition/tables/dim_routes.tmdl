@@ -1,0 +1,105 @@
+table dim_routes
+	lineageTag: ada907f4-6a4b-4fdb-b949-4486b2d7f31e
+	sourceLineageTag: [Opex_Gold].[dim_routes]
+
+	column route_id
+		dataType: string
+		lineageTag: d1761bb9-fb5c-455e-9263-0fb9f4af63d0
+		sourceLineageTag: route_id
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		lineageTag: 35975f59-2ce5-443a-87a2-b2495939d5e2
+		sourceLineageTag: origin_city
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_city
+		dataType: string
+		lineageTag: a334f0d9-11ff-4c77-96eb-a98a4fb97d75
+		sourceLineageTag: destination_city
+		summarizeBy: none
+		sourceColumn: destination_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_state
+		dataType: string
+		lineageTag: 025c59d2-3b39-4302-a5e0-8b0228c331e5
+		sourceLineageTag: origin_state
+		summarizeBy: none
+		sourceColumn: origin_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_state
+		dataType: string
+		lineageTag: 29b5cd9b-2a6d-452d-a55e-eee544d40c1e
+		sourceLineageTag: destination_state
+		summarizeBy: none
+		sourceColumn: destination_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_miles
+		dataType: int64
+		formatString: 0
+		lineageTag: 8184b75d-697c-46b5-8aa1-2a1ccbf5c561
+		sourceLineageTag: distance_miles
+		summarizeBy: sum
+		sourceColumn: distance_miles
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_transit_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 18710954-3fd4-4a6e-ad87-d272db8779cb
+		sourceLineageTag: estimated_transit_days
+		summarizeBy: sum
+		sourceColumn: estimated_transit_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column lane_type
+		dataType: string
+		lineageTag: 4cd9ccbf-f7c2-474d-8417-212b01dca8c9
+		sourceLineageTag: lane_type
+		summarizeBy: none
+		sourceColumn: lane_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active_valid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 394e9741-ae41-48f9-9b6b-398e61c5b02b
+		sourceLineageTag: is_active_valid
+		summarizeBy: none
+		sourceColumn: is_active_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f74ce7c-3a3e-4bd7-8923-b7ccce01d557
+		sourceLineageTag: route_key
+		summarizeBy: sum
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_routes = entity
+		mode: directLake
+		source
+			entityName: dim_routes
+			schemaName: Opex_Gold
+			expressionSource: 'DirectLake - Opex_Logistics_Lakehouse'
+

@@ -1,0 +1,105 @@
+table dim_lane_mapping
+	lineageTag: b69b09c6-300e-4701-b2a5-d54beab74b70
+	sourceLineageTag: [Opex_Gold].[dim_lane_mapping]
+
+	column lane_id
+		dataType: string
+		lineageTag: e1ab839e-c66b-4cd1-9963-2d732c7cbe90
+		sourceLineageTag: lane_id
+		summarizeBy: none
+		sourceColumn: lane_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		lineageTag: 8e024759-802c-46d5-974e-6994928395e6
+		sourceLineageTag: route_id
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column lane_code
+		dataType: string
+		lineageTag: 51c37dfd-ca61-4525-a8dd-8e5f68ebc3ef
+		sourceLineageTag: lane_code
+		summarizeBy: none
+		sourceColumn: lane_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 2ad74d6f-42f1-436f-998a-dfe7b65690ec
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_freight_rate
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b03e4a7-dbb4-4ac6-81be-0e615ffd4b3f
+		sourceLineageTag: avg_freight_rate
+		summarizeBy: sum
+		sourceColumn: avg_freight_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5ad5956d-fe90-49f1-9fe5-51b6e3abdc6a
+		sourceLineageTag: effective_date
+		summarizeBy: none
+		sourceColumn: effective_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column expiry_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 80f75d2d-30f8-4fa6-8088-3335eb6b778d
+		sourceLineageTag: expiry_date
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_updated_by
+		dataType: string
+		lineageTag: e311c32b-19ef-4c81-b7ac-68a95d13077f
+		sourceLineageTag: last_updated_by
+		summarizeBy: none
+		sourceColumn: last_updated_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_version
+		dataType: string
+		lineageTag: 05135835-89f3-4934-9490-a5b62d567f92
+		sourceLineageTag: file_version
+		summarizeBy: none
+		sourceColumn: file_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column lane_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 03720ba0-3c1c-4aaf-b204-3fe197021f7e
+		sourceLineageTag: lane_key
+		summarizeBy: sum
+		sourceColumn: lane_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_lane_mapping = entity
+		mode: directLake
+		source
+			entityName: dim_lane_mapping
+			schemaName: Opex_Gold
+			expressionSource: 'DirectLake - Opex_Logistics_Lakehouse'
+

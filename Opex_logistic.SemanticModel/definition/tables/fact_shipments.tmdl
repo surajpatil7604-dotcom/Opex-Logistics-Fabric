@@ -1,0 +1,311 @@
+table fact_shipments
+	lineageTag: 1fc69ec8-2c04-4885-a5bd-7f50f8ba6867
+	sourceLineageTag: [Opex_Gold].[fact_shipments]
+
+	column shipment_id
+		dataType: string
+		lineageTag: bd84508e-7ff7-4c3a-9095-a4baa253c992
+		sourceLineageTag: shipment_id
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 479f8dc5-db4b-4778-8656-8388ee24d6db
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_id
+		dataType: string
+		lineageTag: 3f757526-c68f-4303-90ed-a741753dc99a
+		sourceLineageTag: carrier_id
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		lineageTag: 18cae10e-b435-405f-9ccb-7d0631bd273a
+		sourceLineageTag: route_id
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e02be1b4-1e1d-4d42-8f94-d2413a7c127e
+		sourceLineageTag: shipment_date
+		summarizeBy: none
+		sourceColumn: shipment_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b701f79c-a0d2-4345-8433-dabe52f6df60
+		sourceLineageTag: estimated_delivery
+		summarizeBy: none
+		sourceColumn: estimated_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cb818a77-35b1-4bbc-9007-1506052053ee
+		sourceLineageTag: actual_delivery
+		summarizeBy: none
+		sourceColumn: actual_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_status
+		dataType: string
+		lineageTag: 659fe56e-a149-47d5-b0ee-652d5724c27b
+		sourceLineageTag: shipment_status
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_type
+		dataType: string
+		lineageTag: 6d7c6f6b-e63d-406a-837b-96e2ce0733c7
+		sourceLineageTag: freight_type
+		summarizeBy: none
+		sourceColumn: freight_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_kg
+		dataType: double
+		lineageTag: 366f5c39-f821-4632-af6f-380de77c94ec
+		sourceLineageTag: weight_kg
+		summarizeBy: sum
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: d38dd4d2-b0d8-472c-a3a3-76606884a4f3
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_rate
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cb36c31-4fe7-4a8a-8905-9209f8817e28
+		sourceLineageTag: freight_rate
+		summarizeBy: sum
+		sourceColumn: freight_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: b66c8f8d-9c37-4128-bd30-11e648000176
+		sourceLineageTag: freight_revenue
+		summarizeBy: sum
+		sourceColumn: freight_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_port_code
+		dataType: string
+		lineageTag: 26163105-5783-405d-8f0f-72659a0f82cf
+		sourceLineageTag: origin_port_code
+		summarizeBy: none
+		sourceColumn: origin_port_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_port_code
+		dataType: string
+		lineageTag: a500f343-2726-45ca-bd50-2400b6efe578
+		sourceLineageTag: destination_port_code
+		summarizeBy: none
+		sourceColumn: destination_port_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_reason
+		dataType: string
+		lineageTag: cbf831b0-fb16-43dd-bb8d-0e566e4fbc53
+		sourceLineageTag: delay_reason
+		summarizeBy: none
+		sourceColumn: delay_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_void
+		dataType: string
+		lineageTag: 19ffc404-7937-43bc-8a6c-3449ab7f524f
+		sourceLineageTag: is_void
+		summarizeBy: none
+		sourceColumn: is_void
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_system
+		dataType: string
+		lineageTag: 2638228d-135b-4064-9f5d-321b0ed2f962
+		sourceLineageTag: source_system
+		summarizeBy: none
+		sourceColumn: source_system
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a45da46c-a2fb-4129-b6a3-c5bcbecd38de
+		sourceLineageTag: ingestion_timestamp
+		summarizeBy: none
+		sourceColumn: ingestion_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_valid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a7dd17b6-dd95-4207-843c-090992b0f17d
+		sourceLineageTag: weight_valid
+		summarizeBy: none
+		sourceColumn: weight_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a560e8f-1770-444a-8d27-dec9f6d93273
+		sourceLineageTag: customer_key
+		summarizeBy: sum
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fd534db4-b542-4ee3-8b9f-d8f877e769a8
+		sourceLineageTag: carrier_key
+		summarizeBy: sum
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 670702b1-5f70-4957-a0c2-69b33db55910
+		sourceLineageTag: route_key
+		summarizeBy: sum
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f966236-db41-477f-a462-cb9537b3595c
+		sourceLineageTag: shipment_date_key
+		summarizeBy: sum
+		sourceColumn: shipment_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c33f398-3a8f-4831-a0c1-4c205d6bfeeb
+		sourceLineageTag: estimated_delivery_date_key
+		summarizeBy: sum
+		sourceColumn: estimated_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: edced999-9fb6-4956-94ae-1b89ca824452
+		sourceLineageTag: actual_delivery_date_key
+		summarizeBy: sum
+		sourceColumn: actual_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column lane_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e1ea19e7-e971-42aa-b811-9fa6e79aea10
+		sourceLineageTag: lane_key
+		summarizeBy: sum
+		sourceColumn: lane_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 773f0b1b-8938-4b2a-ac26-66171f3d2608
+		sourceLineageTag: sla_key
+		summarizeBy: sum
+		sourceColumn: sla_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_surcharge_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 32d7f2f2-93cf-45c3-8638-86d6cabf79af
+		sourceLineageTag: fuel_surcharge_key
+		summarizeBy: none
+		sourceColumn: fuel_surcharge_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: d380fa09-4bd0-4cb6-bc1a-859a9924d371
+		sourceLineageTag: delay_days
+		summarizeBy: sum
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delayed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 53255d47-7688-410a-b18c-6ed00e5355da
+		sourceLineageTag: is_delayed
+		summarizeBy: none
+		sourceColumn: is_delayed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_shipments = entity
+		mode: directLake
+		source
+			entityName: fact_shipments
+			schemaName: Opex_Gold
+			expressionSource: 'DirectLake - Opex_Logistics_Lakehouse'
+

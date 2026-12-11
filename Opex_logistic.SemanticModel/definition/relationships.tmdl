@@ -1,0 +1,4 @@
+relationship 8a71a0cd-72d4-4a9a-07d1-5b38d5a78f30
+	fromColumn: fact_shipments.fuel_surcharge_key
+	toColumn: bridge_fuel_surcharge_mode.fuel_surcharge_key
+

@@ -1,0 +1,96 @@
+table dim_carriers
+	lineageTag: 42025b97-4ae5-4089-9e61-4feb28bccdf6
+	sourceLineageTag: [Opex_Gold].[dim_carriers]
+
+	column carrier_id
+		dataType: string
+		lineageTag: dae6cf84-5bc3-4754-abff-edf9e5527c68
+		sourceLineageTag: carrier_id
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_name
+		dataType: string
+		lineageTag: 1d3a4250-5871-4baa-9a68-5acbc4db757b
+		sourceLineageTag: carrier_name
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column transport_mode
+		dataType: string
+		lineageTag: 8fe859d3-9bd0-4e49-9eba-39189e12750b
+		sourceLineageTag: transport_mode
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d4d19697-0d6b-4b1e-b187-2c718e418a1b
+		sourceLineageTag: contract_start
+		summarizeBy: none
+		sourceColumn: contract_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_end
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f0efb63a-8383-43b0-8df9-43ff064fc3e2
+		sourceLineageTag: contract_end
+		summarizeBy: none
+		sourceColumn: contract_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: string
+		lineageTag: d6c33a75-e78e-44ba-aeff-d3873489003e
+		sourceLineageTag: is_active
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_valid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5fa99b48-e751-451c-a02e-9d117db5adc7
+		sourceLineageTag: active_valid
+		summarizeBy: none
+		sourceColumn: active_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acquired_By
+		dataType: string
+		lineageTag: 8904f8f4-e77b-427f-9cfc-b3f5e6e142a2
+		sourceLineageTag: Acquired_By
+		summarizeBy: none
+		sourceColumn: Acquired_By
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 180600f8-49c6-4260-abb0-7e89c59d5d6c
+		sourceLineageTag: carrier_key
+		summarizeBy: sum
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_carriers = entity
+		mode: directLake
+		source
+			entityName: dim_carriers
+			schemaName: Opex_Gold
+			expressionSource: 'DirectLake - Opex_Logistics_Lakehouse'
+

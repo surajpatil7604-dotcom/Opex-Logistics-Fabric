@@ -1,0 +1,99 @@
+table dim_carrier_sla
+	lineageTag: a1068949-1895-4828-af88-496d6412931c
+	sourceLineageTag: [Opex_Gold].[dim_carrier_sla]
+
+	column sla_id
+		dataType: string
+		lineageTag: 0060faac-9382-4df8-8c29-63a677a50d34
+		sourceLineageTag: sla_id
+		summarizeBy: none
+		sourceColumn: sla_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_id
+		dataType: string
+		lineageTag: 77a54f05-2d27-4586-b0b1-3668c442b9d9
+		sourceLineageTag: carrier_id
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 3646ebfd-8cfb-47f8-92a9-289970b1ec6d
+		sourceLineageTag: max_delay_days
+		summarizeBy: sum
+		sourceColumn: max_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column damage_rate_threshold
+		dataType: double
+		lineageTag: fa471404-e5cf-49f6-b528-ca419bbe22dc
+		sourceLineageTag: damage_rate_threshold
+		summarizeBy: sum
+		sourceColumn: damage_rate_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column penalty_per_breach_usd
+		dataType: int64
+		formatString: 0
+		lineageTag: 1780a1b7-8b57-4f01-8e62-4a78d8d39ab4
+		sourceLineageTag: penalty_per_breach_usd
+		summarizeBy: sum
+		sourceColumn: penalty_per_breach_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column managed_by
+		dataType: string
+		lineageTag: bd20ce5a-89ae-4b4a-84c3-3fca995e8c88
+		sourceLineageTag: managed_by
+		summarizeBy: none
+		sourceColumn: managed_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_frequency
+		dataType: string
+		lineageTag: 8936ed05-8812-46cb-ad1d-54179491b650
+		sourceLineageTag: review_frequency
+		summarizeBy: none
+		sourceColumn: review_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_threshold_pct
+		dataType: double
+		lineageTag: 7a45424e-7175-4927-b23f-0e4defda5710
+		sourceLineageTag: on_time_threshold_pct
+		summarizeBy: sum
+		sourceColumn: on_time_threshold_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sla_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 52ce58ff-28ff-4bd2-ac2f-e692740386c6
+		sourceLineageTag: sla_key
+		summarizeBy: sum
+		sourceColumn: sla_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_carrier_sla = entity
+		mode: directLake
+		source
+			entityName: dim_carrier_sla
+			schemaName: Opex_Gold
+			expressionSource: 'DirectLake - Opex_Logistics_Lakehouse'
+

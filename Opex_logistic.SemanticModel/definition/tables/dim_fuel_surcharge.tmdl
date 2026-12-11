@@ -1,0 +1,101 @@
+table dim_fuel_surcharge
+	lineageTag: 1a2b0b7c-6164-42e2-a946-59c1ee046d7f
+	sourceLineageTag: [Opex_Gold].[dim_fuel_surcharge]
+
+	column period_month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1cb06176-ce15-48b6-9bc2-582ed31f4538
+		sourceLineageTag: period_month
+		summarizeBy: none
+		sourceColumn: period_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_surcharge_pct
+		dataType: double
+		lineageTag: 617ef22c-af2e-4419-94c6-4e2d59fbe16d
+		sourceLineageTag: fuel_surcharge_pct
+		summarizeBy: sum
+		sourceColumn: fuel_surcharge_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diesel_price_usd
+		dataType: double
+		lineageTag: 5d640632-51bb-4409-bddd-8b5ab7677abf
+		sourceLineageTag: diesel_price_usd
+		summarizeBy: sum
+		sourceColumn: diesel_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column effective_from
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5d7839c4-f8ca-4180-b30a-d62cc403bb19
+		sourceLineageTag: effective_from
+		summarizeBy: none
+		sourceColumn: effective_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_to
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dbdb29ec-60ea-40b4-a07b-d6f41bc6f5ec
+		sourceLineageTag: effective_to
+		summarizeBy: none
+		sourceColumn: effective_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column applied_to_modes
+		dataType: string
+		lineageTag: 6486bde9-4db0-43a3-a7d7-3a161ce2b6ed
+		sourceLineageTag: applied_to_modes
+		summarizeBy: none
+		sourceColumn: applied_to_modes
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate_source
+		dataType: string
+		lineageTag: c43fd516-1026-46f9-a336-c949c340bd10
+		sourceLineageTag: rate_source
+		summarizeBy: none
+		sourceColumn: rate_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3138c99a-ce8d-4ba3-a566-adec72cd1100
+		sourceLineageTag: year
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_surcharge_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 66ffdf0a-46fe-4a59-bdd1-0ace4ad3426a
+		sourceLineageTag: fuel_surcharge_key
+		summarizeBy: sum
+		sourceColumn: fuel_surcharge_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_fuel_surcharge = entity
+		mode: directLake
+		source
+			entityName: dim_fuel_surcharge
+			schemaName: Opex_Gold
+			expressionSource: 'DirectLake - Opex_Logistics_Lakehouse'
+

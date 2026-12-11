@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "ShipmentsControlTable"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0500198f-b464-b1c0-4892-96ddc6823596"
+  }
+}

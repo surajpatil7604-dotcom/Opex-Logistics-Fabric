@@ -1,0 +1,36 @@
+table bridge_fuel_surcharge_mode
+	lineageTag: 35d276c8-123e-4d87-bd68-4bac16d8e088
+	sourceLineageTag: [Opex_Gold].[bridge_fuel_surcharge_mode]
+
+	column fuel_surcharge_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 843bf109-6db8-4218-8d63-cbb0a80d13bc
+		sourceLineageTag: fuel_surcharge_key
+		summarizeBy: none
+		sourceColumn: fuel_surcharge_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transport_mode
+		dataType: string
+		lineageTag: ac0d4d37-1316-40e6-bca4-8648963a258a
+		sourceLineageTag: transport_mode
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_fuel_surcharge_mode = entity
+		mode: directLake
+		source
+			entityName: bridge_fuel_surcharge_mode
+			schemaName: Opex_Gold
+			expressionSource: 'DirectLake - Opex_Logistics_Lakehouse'
+
+	changedProperty = IsHidden
+

@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - Opex_Logistics_Lakehouse"]
+
+annotation PBI_ProTooling = ["RemoteModeling","DirectLakeOnOneLakeCreatedInDesktop"]
+
+ref table fact_shipments
+ref table dim_fuel_surcharge
+ref table dim_routes
+ref table dim_lane_mapping
+ref table dim_carriers
+ref table dim_carrier_sla
+ref table dim_customers
+ref table dim_date
+ref table bridge_fuel_surcharge_mode
+

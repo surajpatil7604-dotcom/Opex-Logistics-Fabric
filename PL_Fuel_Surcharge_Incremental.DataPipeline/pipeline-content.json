@@ -1,0 +1,348 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "sqlReaderQuery": {
+              "value": "SELECT\n    TABLE_NAME AS SourceTableName,\n    'fuel_surcharge_rates' AS DestinationTable\nFROM Opex_Logistics_Lakehouse.INFORMATION_SCHEMA.TABLES\nWHERE TABLE_SCHEMA = 'dbo'\n  AND TABLE_TYPE = 'BASE TABLE'\n  AND (\n      TABLE_NAME = 'fuel_surcharge_rates'\n      OR TABLE_NAME LIKE 'fuel[_]surcharge[_]rates[_]%'\n  );",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "DataWarehouseTable",
+            "schema": [],
+            "linkedService": {
+              "name": "Opex_Control_WH",
+              "properties": {
+                "type": "DataWarehouse",
+                "typeProperties": {
+                  "artifactId": "c83212c2-99eb-8cbc-4b74-523d592ce7aa",
+                  "endpoint": "z74kwxbv3mluzfn75urcjuviqe-qsxinutcmk7e7lh526leomqx7e.datawarehouse.fabric.microsoft.com",
+                  "workspaceId": "00000000-0000-0000-0000-000000000000"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          },
+          "firstRowOnly": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Lookup_Source_Control",
+        "dependsOn": []
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@activity('Lookup_Source_Control').output.value",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Lookup",
+              "typeProperties": {
+                "source": {
+                  "type": "DataWarehouseSource",
+                  "sqlReaderQuery": {
+                    "value": "@concat(\n'SELECT LastWatermark FROM dbo.watermark_control WHERE SourceTableName = ''',\nitem().SourceTableName,\n''''\n)",
+                    "type": "Expression"
+                  },
+                  "partitionOption": "None",
+                  "queryTimeout": "02:00:00"
+                },
+                "datasetSettings": {
+                  "type": "DataWarehouseTable",
+                  "schema": [],
+                  "linkedService": {
+                    "name": "Opex_Control_WH",
+                    "properties": {
+                      "type": "DataWarehouse",
+                      "typeProperties": {
+                        "artifactId": "c83212c2-99eb-8cbc-4b74-523d592ce7aa",
+                        "endpoint": "z74kwxbv3mluzfn75urcjuviqe-qsxinutcmk7e7lh526leomqx7e.datawarehouse.fabric.microsoft.com",
+                        "workspaceId": "00000000-0000-0000-0000-000000000000"
+                      },
+                      "annotations": []
+                    }
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Lookup_OldWatermark",
+              "dependsOn": [
+                {
+                  "activity": "Initialize_Watermark",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Lookup",
+              "typeProperties": {
+                "source": {
+                  "type": "DataWarehouseSource",
+                  "sqlReaderQuery": {
+                    "value": "@concat(\n'SELECT MAX(upload_timestamp) AS NewWatermark FROM Opex_Logistics_Lakehouse.dbo.[',\nitem().SourceTableName,\n']'\n)",
+                    "type": "Expression"
+                  },
+                  "partitionOption": "None",
+                  "queryTimeout": "02:00:00"
+                },
+                "datasetSettings": {
+                  "type": "DataWarehouseTable",
+                  "schema": [],
+                  "linkedService": {
+                    "name": "Opex_Control_WH",
+                    "properties": {
+                      "type": "DataWarehouse",
+                      "typeProperties": {
+                        "artifactId": "c83212c2-99eb-8cbc-4b74-523d592ce7aa",
+                        "endpoint": "z74kwxbv3mluzfn75urcjuviqe-qsxinutcmk7e7lh526leomqx7e.datawarehouse.fabric.microsoft.com",
+                        "workspaceId": "00000000-0000-0000-0000-000000000000"
+                      },
+                      "annotations": []
+                    }
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Lookup_NewWatermark",
+              "dependsOn": [
+                {
+                  "activity": "Lookup_OldWatermark",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "IfCondition",
+              "typeProperties": {
+                "expression": {
+                  "value": "@and(\n    not(equals(\n        activity('Lookup_NewWatermark').output.firstRow.NewWatermark,\n        null\n    )),\n    greater(\n        ticks(activity('Lookup_NewWatermark').output.firstRow.NewWatermark),\n        ticks(activity('Lookup_OldWatermark').output.firstRow.LastWatermark)\n    )\n)",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "type": "Copy",
+                    "typeProperties": {
+                      "source": {
+                        "type": "DataWarehouseSource",
+                        "sqlReaderQuery": {
+                          "value": "@concat(\n'SELECT\n    period_month,\n    fuel_surcharge_pct,\n    diesel_price_usd,\n    COALESCE(\n        TRY_CONVERT(date, effective_from, 105),\n        TRY_CONVERT(date, effective_from, 23),\n        TRY_CONVERT(date, effective_from, 120)\n    ) AS effective_from,\n    COALESCE(\n        TRY_CONVERT(date, effective_to, 105),\n        TRY_CONVERT(date, effective_to, 23),\n        TRY_CONVERT(date, effective_to, 120)\n    ) AS effective_to,\n    applied_to_modes,\n    rate_source,\n    uploaded_by,\n    upload_timestamp,\n    notes\nFROM Opex_Logistics_Lakehouse.dbo.[',\nitem().SourceTableName,\n']\nWHERE upload_timestamp > CAST(''',\nformatDateTime(\n    activity('Lookup_OldWatermark').output.firstRow.LastWatermark,\n    'yyyy-MM-dd HH:mm:ss.ffffff'\n),\n''' AS datetime2(6))\nAND upload_timestamp <= CAST(''',\nformatDateTime(\n    activity('Lookup_NewWatermark').output.firstRow.NewWatermark,\n    'yyyy-MM-dd HH:mm:ss.ffffff'\n),\n''' AS datetime2(6))'\n)",
+                          "type": "Expression"
+                        },
+                        "partitionOption": "None",
+                        "queryTimeout": "02:00:00",
+                        "datasetSettings": {
+                          "type": "DataWarehouseTable",
+                          "schema": [],
+                          "linkedService": {
+                            "name": "Opex_Control_WH",
+                            "properties": {
+                              "type": "DataWarehouse",
+                              "typeProperties": {
+                                "artifactId": "c83212c2-99eb-8cbc-4b74-523d592ce7aa",
+                                "endpoint": "z74kwxbv3mluzfn75urcjuviqe-qsxinutcmk7e7lh526leomqx7e.datawarehouse.fabric.microsoft.com",
+                                "workspaceId": "00000000-0000-0000-0000-000000000000"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "annotations": []
+                        }
+                      },
+                      "sink": {
+                        "type": "LakehouseTableSink",
+                        "tableActionOption": "Append",
+                        "applyVOrder": false,
+                        "enableTimestampNtz": false,
+                        "datasetSettings": {
+                          "type": "LakehouseTable",
+                          "typeProperties": {
+                            "schema": "Opex_Bronze",
+                            "table": {
+                              "value": "@item().DestinationTable",
+                              "type": "Expression"
+                            }
+                          },
+                          "schema": [],
+                          "linkedService": {
+                            "name": "Opex_Logistics_Lakehouse",
+                            "properties": {
+                              "type": "Lakehouse",
+                              "typeProperties": {
+                                "artifactId": "2ff86878-140a-ae60-4908-61a6f65d21fd",
+                                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                "rootFolder": "Tables"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "annotations": []
+                        }
+                      },
+                      "translator": {
+                        "type": "TabularTranslator",
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                          "allowDataTruncation": true,
+                          "treatBooleanAsNumber": false
+                        }
+                      },
+                      "enableStaging": false
+                    },
+                    "policy": {
+                      "timeout": "0.12:00:00",
+                      "retry": 0,
+                      "retryIntervalInSeconds": 30,
+                      "secureInput": false,
+                      "secureOutput": false
+                    },
+                    "name": "Copy_Fuel_Data",
+                    "dependsOn": []
+                  },
+                  {
+                    "type": "SqlServerStoredProcedure",
+                    "typeProperties": {
+                      "storedProcedureName": "[dbo].[usp_UpdateFuelWatermark]",
+                      "storedProcedureParameters": {
+                        "NewWatermark": {
+                          "value": {
+                            "value": "@activity('Lookup_NewWatermark').output.firstRow.NewWatermark",
+                            "type": "Expression"
+                          },
+                          "type": "DateTime"
+                        },
+                        "SourceTableName": {
+                          "value": {
+                            "value": "@item().SourceTableName",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        }
+                      }
+                    },
+                    "linkedService": {
+                      "name": "Opex_Control_WH",
+                      "properties": {
+                        "type": "DataWarehouse",
+                        "typeProperties": {
+                          "artifactId": "c83212c2-99eb-8cbc-4b74-523d592ce7aa",
+                          "endpoint": "z74kwxbv3mluzfn75urcjuviqe-qsxinutcmk7e7lh526leomqx7e.datawarehouse.fabric.microsoft.com",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "policy": {
+                      "timeout": "0.12:00:00",
+                      "retry": 0,
+                      "retryIntervalInSeconds": 30,
+                      "secureInput": false,
+                      "secureOutput": false
+                    },
+                    "name": "Update_Watermark",
+                    "dependsOn": [
+                      {
+                        "activity": "Copy_Fuel_Data",
+                        "dependencyConditions": [
+                          "Succeeded"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "ifFalseActivities": []
+              },
+              "name": "IfCondition_NewData",
+              "dependsOn": [
+                {
+                  "activity": "Lookup_NewWatermark",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SqlServerStoredProcedure",
+              "typeProperties": {
+                "storedProcedureName": "[dbo].[usp_InitializeFuelWatermark]",
+                "storedProcedureParameters": {
+                  "SourceTableName": {
+                    "value": {
+                      "value": "@item().SourceTableName",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  }
+                }
+              },
+              "linkedService": {
+                "name": "Opex_Control_WH",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "c83212c2-99eb-8cbc-4b74-523d592ce7aa",
+                    "endpoint": "z74kwxbv3mluzfn75urcjuviqe-qsxinutcmk7e7lh526leomqx7e.datawarehouse.fabric.microsoft.com",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Initialize_Watermark",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach_Source",
+        "dependsOn": [
+          {
+            "activity": "Lookup_Source_Control",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
